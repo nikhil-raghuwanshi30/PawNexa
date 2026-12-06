@@ -1,0 +1,1422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawNexa | Pet Intelligence</title>
+<style>
+
+:root {
+  --bg:#f5f7fb;
+  --panel:#fff;
+  --navy:#17243b;
+  --muted:#8792a6;
+  --text:#202d43;
+  --line:#edf0f5;
+  --teal:#16b89a;
+  --purple:#8268e8;
+  --orange:#f4a340;
+  --red:#e66a78;
+  --shadow:0 8px 28px rgba(30,45,75,.055);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:25px;
+}
+
+body {
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button {
+  font:inherit;
+}
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:245px;
+  background:var(--navy);
+  color:white;
+  padding:28px 18px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.brand {
+  font-size:25px;
+  font-weight:850;
+  letter-spacing:-1px;
+  padding:0 12px 38px;
+}
+
+.brand span {
+  color:#51ddbd;
+}
+
+.brand small {
+  display:block;
+  color:#8998ae;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
+  font-weight:600;
+}
+
+.nav-label {
+  font-size:10px;
+  letter-spacing:1.6px;
+  color:#8290a7;
+  padding:10px 13px;
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  border-radius:10px;
+  color:#b8c4d5;
+  text-decoration:none;
+  font-size:13px;
+  margin:3px 0;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.nav:hover {
+  background:#29435b;
+  color:#65e2c3;
+}
+
+.nav.active {
+  background:#29435b;
+  color:#65e2c3;
+}
+
+.nav .ico {
+  font-size:17px;
+  width:20px;
+}
+
+.side-bottom {
+  margin-top:auto;
+  background:#213750;
+  border-radius:14px;
+  padding:16px;
+}
+
+.side-bottom p {
+  font-size:12px;
+  color:#bdc9d9;
+  line-height:1.6;
+}
+
+.side-bottom strong {
+  display:block;
+  color:#62ddbc;
+  margin-bottom:7px;
+}
+
+/* MAIN */
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:28px 34px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.topbar h1 {
+  font-size:25px;
+  letter-spacing:-.7px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+.right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.pill {
+  background:white;
+  border:1px solid var(--line);
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+.device {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#bbb;
+}
+
+.dot.on {
+  background:#17bb8c;
+  box-shadow:0 0 0 4px #17bb8c20;
+}
+
+/* CARDS */
+
+.content-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.metric-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.metric-label {
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.metric-icon {
+  height:37px;
+  width:37px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+
+.teal {
+  background:#e6faf5;
+}
+
+.violet {
+  background:#f0edff;
+}
+
+.amber {
+  background:#fff4e5;
+}
+
+.rose {
+  background:#fff0f1;
+}
+
+.metric {
+  font-size:30px;
+  font-weight:780;
+  letter-spacing:-1px;
+  margin-top:17px;
+}
+
+.unit {
+  font-size:14px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+.metric-note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+/* SECTIONS */
+
+.section-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);
+  gap:17px;
+  margin-top:18px;
+}
+
+#overview,
+#analytics,
+#location,
+#alerts,
+#history {
+  scroll-margin-top:25px;
+}
+
+.card-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.card-title h2 {
+  font-size:15px;
+}
+
+.card-title span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* CHART */
+
+.chart-wrap {
+  height:225px;
+  position:relative;
+}
+
+canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.legend {
+  display:flex;
+  gap:17px;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:13px;
+}
+
+.legend i {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:5px;
+}
+
+/* GPS */
+
+.gps-box {
+  background:linear-gradient(140deg,#172c46,#254d60);
+  border-radius:12px;
+  color:white;
+  padding:20px;
+  margin-bottom:13px;
+  min-height:130px;
+}
+
+.gps-box small {
+  color:#afc4d2;
+  font-size:11px;
+}
+
+.gps-box h3 {
+  font-size:18px;
+  margin:12px 0 6px;
+}
+
+.gps-box p {
+  font-size:12px;
+  color:#bed0db;
+}
+
+.map-link {
+  display:inline-block;
+  margin-top:13px;
+  color:#63e0c1;
+  font-size:12px;
+  text-decoration:none;
+}
+
+.gps-detail {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.gps-detail div {
+  background:#f6f8fb;
+  border-radius:9px;
+  padding:12px;
+}
+
+.gps-detail small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.gps-detail strong {
+  display:block;
+  font-size:12px;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+}
+
+/* ALERTS */
+
+.lower-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin-top:18px;
+}
+
+.alert-item {
+  display:flex;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.alert-item:last-child {
+  border:0;
+}
+
+.alert-icon {
+  width:33px;
+  height:33px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#fff3e7;
+  flex-shrink:0;
+}
+
+.alert-item strong {
+  font-size:12px;
+  display:block;
+  margin-bottom:5px;
+}
+
+.alert-item p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.good-state {
+  background:#e9faf3;
+  color:#188568;
+  padding:13px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+/* HISTORY TABLE */
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap;
+}
+
+th {
+  text-align:left;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  padding:12px 8px;
+  border-bottom:1px solid var(--line);
+}
+
+td {
+  font-size:11px;
+  padding:13px 8px;
+  border-bottom:1px solid var(--line);
+}
+
+td:last-child {
+  color:var(--teal);
+}
+
+footer {
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  padding:25px 0 5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .content-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .main {
+    padding:24px;
+  }
+}
+
+@media(max-width:720px) {
+
+  .sidebar {
+    width:65px;
+    padding:20px 8px;
+  }
+
+  .brand {
+    font-size:0;
+    padding:8px 5px 30px;
+  }
+
+  .brand:first-letter {
+    font-size:23px;
+  }
+
+  .brand small,
+  .nav-label,
+  .nav-text,
+  .side-bottom {
+    display:none;
+  }
+
+  .nav {
+    justify-content:center;
+    padding:14px 5px;
+  }
+
+  .main {
+    padding:19px 13px;
+  }
+
+  .section-grid,
+  .lower-grid {
+    grid-template-columns:1fr;
+  }
+
+  .topbar h1 {
+    font-size:20px;
+  }
+
+  .pill {
+    padding:9px;
+    font-size:10px;
+  }
+}
+
+@media(max-width:430px) {
+
+  .content-grid {
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+
+  .card {
+    padding:14px;
+  }
+
+  .metric {
+    font-size:23px;
+  }
+
+  .main {
+    padding:15px 9px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+  <div class="brand">
+    🐾 Paw<span>Nexa</span>
+    <small>PET INTELLIGENCE</small>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <a class="nav active" href="#overview">
+    <span class="ico">▦</span>
+    <span class="nav-text">Overview</span>
+  </a>
+
+  <a class="nav" href="#analytics">
+    <span class="ico">⌁</span>
+    <span class="nav-text">Activity Analytics</span>
+  </a>
+
+  <a class="nav" href="#location">
+    <span class="ico">◎</span>
+    <span class="nav-text">GPS Tracking</span>
+  </a>
+
+  <a class="nav" href="#alerts">
+    <span class="ico">♧</span>
+    <span class="nav-text">Safety Alerts</span>
+  </a>
+
+  <a class="nav" href="#history">
+    <span class="ico">◷</span>
+    <span class="nav-text">Sensor History</span>
+  </a>
+
+  <div class="side-bottom">
+    <strong>🐾 PawNexa Care</strong>
+    <p id="account-name">Your private pet dashboard</p>
+    <p style="margin-top:8px;font-size:10px;overflow-wrap:anywhere">Device token: <span id="device-token">Loading...</span></p>
+    <button onclick="logout()" style="margin-top:12px;width:100%;padding:9px;border:0;border-radius:8px;background:#16b89a;color:white;font-weight:700;cursor:pointer">Log out</button>
+  </div>
+
+</aside>
+
+
+<!-- MAIN DASHBOARD -->
+
+<main class="main" id="overview">
+
+  <header class="topbar">
+
+    <div>
+      <h1 id="welcome-heading">Good day, Pet Parent 👋</h1>
+      <p class="sub">Here's what's happening with your pet today.</p>
+    </div>
+
+    <div class="right">
+      <div class="pill device">
+        <span class="dot" id="dot"></span>
+        <span id="status">Connecting...</span>
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- SENSOR CARDS -->
+
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="metric-head">
+        <span class="metric-label">Temperature</span>
+        <span class="metric-icon teal">🌡️</span>
+      </div>
+
+      <div class="metric" id="temp">-- <span class="unit">°C</span></div>
+      <p class="metric-note">DHT11 · Latest reading</p>
+    </div>
+
+
+    <div class="card">
+      <div class="metric-head">
+        <span class="metric-label">Humidity</span>
+        <span class="metric-icon violet">💧</span>
+      </div>
+
+      <div class="metric" id="humidity">-- <span class="unit">%</span></div>
+      <p class="metric-note">DHT11 · Latest reading</p>
+    </div>
+
+
+    <div class="card">
+      <div class="metric-head">
+        <span class="metric-label">Movement Score</span>
+        <span class="metric-icon amber">🐕</span>
+      </div>
+
+      <div class="metric" id="activity">--</div>
+      <p class="metric-note">Approximate acceleration indicator</p>
+    </div>
+
+
+    <div class="card">
+      <div class="metric-head">
+        <span class="metric-label">Acceleration</span>
+        <span class="metric-icon rose">📡</span>
+      </div>
+
+      <div class="metric" id="accel">-- <span class="unit">g</span></div>
+      <p class="metric-note">MPU6050 · Total magnitude</p>
+    </div>
+
+  </div>
+
+
+  <!-- ANALYTICS AND GPS -->
+
+  <div class="section-grid" id="analytics">
+
+    <section class="card">
+
+      <div class="card-title">
+        <h2>Activity & Sensor Trends</h2>
+        <span>Latest 30 readings</span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="legend">
+        <span><i style="background:#16b89a"></i>Temperature °C</span>
+        <span><i style="background:#8268e8"></i>Humidity %</span>
+      </div>
+
+    </section>
+
+
+    <section class="card" id="location">
+
+      <div class="card-title">
+        <h2>Live GPS Location</h2>
+        <span>NEO-6M</span>
+      </div>
+
+      <div class="gps-box">
+
+        <small>YOUR PET'S LAST KNOWN LOCATION</small>
+
+        <h3 id="gps-title">Waiting for GPS</h3>
+
+        <p id="gps-state">Waiting for satellite fix...</p>
+
+        <a id="map"
+           class="map-link"
+           href="#"
+           target="_blank"
+           rel="noopener"
+           hidden>
+          Open in Google Maps ↗
+        </a>
+
+      </div>
+
+      <div class="gps-detail">
+
+        <div>
+          <small>LATITUDE</small>
+          <strong id="lat">--</strong>
+        </div>
+
+        <div>
+          <small>LONGITUDE</small>
+          <strong id="lon">--</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ALERTS AND DEVICE INFORMATION -->
+
+  <div class="lower-grid">
+
+    <section class="card" id="alerts">
+
+      <div class="card-title">
+        <h2>Safety Notifications</h2>
+        <span>Live checks</span>
+      </div>
+
+      <div id="alert-list">
+        <div class="good-state">
+          Waiting for device readings...
+        </div>
+      </div>
+
+      <p class="metric-note">
+        Example thresholds only. Configure these according to your pet's needs.
+      </p>
+
+    </section>
+
+
+    <section class="card">
+
+      <div class="card-title">
+        <h2>Device Information</h2>
+        <span>ESP32</span>
+      </div>
+
+      <div class="alert-item">
+        <div class="alert-icon">📶</div>
+        <div>
+          <strong>Device connection</strong>
+          <p id="device-state">Checking connection...</p>
+        </div>
+      </div>
+
+      <div class="alert-item">
+        <div class="alert-icon">🕒</div>
+        <div>
+          <strong>Last received</strong>
+          <p id="last-update">No readings yet</p>
+        </div>
+      </div>
+
+      <div class="alert-item">
+        <div class="alert-icon">🧩</div>
+        <div>
+          <strong>Connected sensors</strong>
+          <p>MPU6050 · DHT11 · NEO-6M</p>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- SENSOR HISTORY -->
+
+  <section class="card" id="history" style="margin-top:18px">
+
+    <div class="card-title">
+      <h2>Recent Sensor History</h2>
+      <span>Latest readings</span>
+    </div>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>TEMPERATURE</th>
+            <th>HUMIDITY</th>
+            <th>MOVEMENT</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody id="history-body">
+          <tr>
+            <td colspan="5">Waiting for data...</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    PAWNEXA · IoT SMART PET MONITORING & SAFETY SYSTEM
+  </footer>
+
+</main>
+</div>
+
+
+<script>
+
+// ---------------- BASIC FUNCTIONS ----------------
+
+const el = id => document.getElementById(id);
+
+async function loadAccount() {
+  const response = await fetch("/api/me");
+  if (response.status === 401) { window.location.href = "/login"; return; }
+  if (!response.ok) return;
+  const user = await response.json();
+  el("welcome-heading").textContent = `Good day, ${user.name} 👋`;
+  el("account-name").textContent = `${user.email} · Pet: ${user.pet_name}`;
+  el("device-token").textContent = user.device_token;
+}
+
+async function logout() {
+  await fetch("/api/logout", {method:"POST"});
+  window.location.href = "/login";
+}
+
+let historyData = [];
+
+function number(value, digits=1, suffix="") {
+
+  return value === null ||
+         value === undefined ||
+         !Number.isFinite(Number(value))
+
+    ? "--"
+
+    : Number(value).toFixed(digits) + suffix;
+}
+
+
+function time(value) {
+
+  return value
+    ? new Date(value).toLocaleString()
+    : "--";
+}
+
+
+function addAlert(title, detail) {
+
+  return `
+    <div class="alert-item">
+      <div class="alert-icon">⚠️</div>
+      <div>
+        <strong>${title}</strong>
+        <p>${detail}</p>
+      </div>
+    </div>
+  `;
+}
+
+
+// ---------------- SIDEBAR NAVIGATION FIX ----------------
+
+const navLinks = document.querySelectorAll(".nav");
+
+navLinks.forEach(link => {
+
+  link.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    const targetId = this.getAttribute("href").substring(1);
+
+    const targetSection = document.getElementById(targetId);
+
+    if (!targetSection) {
+      console.error("Section not found:", targetId);
+      return;
+    }
+
+    // Remove previous active state
+    navLinks.forEach(nav => {
+      nav.classList.remove("active");
+    });
+
+    // Highlight clicked navigation
+    this.classList.add("active");
+
+    // Smooth scroll to selected section
+    targetSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    // Update URL hash
+    history.replaceState(null, "", "#" + targetId);
+
+    // Refresh chart when analytics is selected
+    if (targetId === "analytics") {
+
+      setTimeout(() => {
+        drawChart(historyData);
+      }, 300);
+
+    }
+
+  });
+
+});
+
+
+// ---------------- DRAW CHART ----------------
+
+function drawChart(rows) {
+
+  const canvas = el("chart");
+  const ctx = canvas.getContext("2d");
+
+  const rect = canvas.getBoundingClientRect();
+
+  if (!rect.width || !rect.height) return;
+
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const w = rect.width;
+  const h = rect.height;
+
+  ctx.clearRect(0, 0, w, h);
+
+  const left = 35;
+  const right = 12;
+  const top = 12;
+  const bottom = 25;
+
+  const pw = w - left - right;
+  const ph = h - top - bottom;
+
+
+  // Chart grid lines
+
+  for (let i = 0; i < 5; i++) {
+
+    const y = top + ph * i / 4;
+
+    ctx.strokeStyle = "#edf0f5";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(w - right, y);
+    ctx.stroke();
+
+    ctx.fillStyle = "#8792a6";
+    ctx.font = "10px sans-serif";
+
+    ctx.fillText(String(40 - i * 10), 3, y + 3);
+
+  }
+
+
+  // Sensor series
+
+  const series = [
+
+    {
+      key: "temperature",
+      color: "#16b89a",
+      min: 0,
+      max: 40
+    },
+
+    {
+      key: "humidity",
+      color: "#8268e8",
+      min: 0,
+      max: 100
+    }
+
+  ];
+
+
+  series.forEach(s => {
+
+    const vals = rows
+      .map((r, index) => ({
+        ...r,
+        originalIndex: index
+      }))
+      .filter(r =>
+        r[s.key] !== null &&
+        r[s.key] !== undefined
+      );
+
+    if (!vals.length) return;
+
+    ctx.beginPath();
+
+    vals.forEach((r, i) => {
+
+      const x = left + (
+        rows.length <= 1
+          ? pw / 2
+          : r.originalIndex / (rows.length - 1) * pw
+      );
+
+      const y = top + ph * (
+        1 - (Number(r[s.key]) - s.min) / (s.max - s.min)
+      );
+
+      if (i === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+
+    });
+
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    ctx.stroke();
+
+  });
+
+
+  if (!rows.length) {
+
+    ctx.fillStyle = "#8792a6";
+    ctx.font = "13px sans-serif";
+
+    ctx.fillText(
+      "Waiting for sensor readings...",
+      left + 15,
+      h / 2
+    );
+
+  }
+
+}
+
+
+// ---------------- SENSOR HISTORY ----------------
+
+function renderHistory(rows) {
+
+  el("history-body").innerHTML = rows.length
+
+    ? rows.slice().reverse().map(r => `
+
+      <tr>
+        <td>${time(r.recorded_at)}</td>
+
+        <td>${number(r.temperature, 1, " °C")}</td>
+
+        <td>${number(r.humidity, 1, " %")}</td>
+
+        <td>${number(r.activity, 2)}</td>
+
+        <td>
+          ${
+            r.temperature == null && r.humidity == null
+              ? "Partial data"
+              : "Received"
+          }
+        </td>
+      </tr>
+
+    `).join("")
+
+    : `
+      <tr>
+        <td colspan="5">No readings received yet.</td>
+      </tr>
+    `;
+
+}
+
+
+// ---------------- REFRESH DASHBOARD ----------------
+
+async function refresh() {
+
+  try {
+
+    const [latestRes, historyRes] = await Promise.all([
+
+      fetch("/api/latest"),
+
+      fetch("/api/history")
+
+    ]);
+
+
+    if (!latestRes.ok || !historyRes.ok) {
+
+      throw new Error("API unavailable");
+
+    }
+
+
+    const d = await latestRes.json();
+
+    historyData = await historyRes.json();
+
+
+    // No sensor data received
+
+    if (!d.recorded_at) {
+
+      el("status").textContent = "Waiting for device";
+
+      el("device-state").textContent = "No readings received";
+
+      el("dot").className = "dot";
+
+      el("temp").innerHTML = '-- <span class="unit">°C</span>';
+
+      el("humidity").innerHTML = '-- <span class="unit">%</span>';
+
+      el("activity").textContent = "--";
+
+      el("accel").innerHTML = '-- <span class="unit">g</span>';
+
+      el("last-update").textContent = "No readings yet";
+
+      el("gps-title").textContent = "Waiting for GPS";
+
+      el("gps-state").textContent = "Waiting for satellite fix...";
+
+      el("lat").textContent = "--";
+
+      el("lon").textContent = "--";
+
+      el("map").hidden = true;
+
+      el("alert-list").innerHTML =
+        '<div class="good-state">Waiting for device readings...</div>';
+
+      drawChart(historyData);
+
+      renderHistory(historyData);
+
+      return;
+
+    }
+
+
+    // DEVICE CONNECTION
+
+    const online = d.connected === true;
+
+    el("status").textContent = online
+      ? "Device Online"
+      : "Device Offline";
+
+    el("device-state").textContent = online
+      ? "Connected and sending data"
+      : "No recent data received";
+
+    el("dot").className = online
+      ? "dot on"
+      : "dot";
+
+
+    // SENSOR VALUES
+
+    el("temp").textContent =
+      number(d.temperature, 1, " °C");
+
+    el("humidity").textContent =
+      number(d.humidity, 1, " %");
+
+    el("activity").textContent =
+      number(d.activity, 2);
+
+    el("accel").textContent =
+      number(d.acceleration, 2, " g");
+
+    el("last-update").textContent =
+      time(d.recorded_at);
+
+
+    // GPS LOCATION
+
+    const validGPS =
+      d.latitude !== null &&
+      d.latitude !== undefined &&
+      d.longitude !== null &&
+      d.longitude !== undefined &&
+      Number.isFinite(Number(d.latitude)) &&
+      Number.isFinite(Number(d.longitude));
+
+
+    el("gps-title").textContent = validGPS
+      ? "GPS fix received"
+      : "GPS unavailable";
+
+    el("gps-state").textContent = validGPS
+      ? "Location coordinates received"
+      : "Waiting for satellite signal";
+
+    el("lat").textContent = validGPS
+      ? Number(d.latitude).toFixed(6)
+      : "--";
+
+    el("lon").textContent = validGPS
+      ? Number(d.longitude).toFixed(6)
+      : "--";
+
+
+    const map = el("map");
+
+    map.hidden = !validGPS;
+
+    if (validGPS) {
+
+      map.href =
+        `https://www.google.com/maps?q=${Number(d.latitude)},${Number(d.longitude)}`;
+
+    }
+
+
+    // SAFETY ALERTS
+
+    const alerts = [];
+
+
+    if (!online) {
+
+      alerts.push(
+        addAlert(
+          "Device offline",
+          "No recent sensor update. Check Wi-Fi and ESP32 power."
+        )
+      );
+
+    }
+
+
+    if (
+      d.temperature !== null &&
+      d.temperature !== undefined &&
+      (d.temperature < 18 || d.temperature > 30)
+    ) {
+
+      alerts.push(
+        addAlert(
+          "Temperature threshold alert",
+          "Reading is outside the configured example range."
+        )
+      );
+
+    }
+
+
+    if (
+      d.humidity !== null &&
+      d.humidity !== undefined &&
+      (d.humidity < 30 || d.humidity > 70)
+    ) {
+
+      alerts.push(
+        addAlert(
+          "Humidity threshold alert",
+          "Reading is outside the configured example range."
+        )
+      );
+
+    }
+
+
+    el("alert-list").innerHTML = alerts.length
+
+      ? alerts.join("")
+
+      : `
+        <div class="good-state">
+          ✓ No configured threshold alerts right now.
+        </div>
+      `;
+
+
+    // UPDATE CHART AND HISTORY
+
+    drawChart(historyData);
+
+    renderHistory(historyData);
+
+
+  } catch (e) {
+
+    console.error("PawNexa error:", e);
+
+    el("status").textContent = "Server unavailable";
+
+    el("dot").className = "dot";
+
+    el("device-state").textContent =
+      "Cannot reach the PawNexa API";
+
+  }
+
+}
+
+
+// ---------------- INITIALIZE ----------------
+
+loadAccount();
+refresh();
+
+setInterval(refresh, 3000);
+
+window.addEventListener("resize", () => {
+
+  drawChart(historyData);
+
+});
+
+
+// Open correct section when page loads with a URL hash
+
+window.addEventListener("load", () => {
+
+  const targetId = window.location.hash.substring(1);
+
+  if (!targetId) return;
+
+  const target = document.getElementById(targetId);
+
+  if (target) {
+
+    const activeLink = document.querySelector(
+      `.nav[href="#${targetId}"]`
+    );
+
+    if (activeLink) {
+
+      navLinks.forEach(nav => nav.classList.remove("active"));
+
+      activeLink.classList.add("active");
+
+    }
+
+    setTimeout(() => {
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      if (targetId === "analytics") {
+        drawChart(historyData);
+      }
+
+    }, 200);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# Local database
+pawnexa.db
+*.sqlite
+*.sqlite3
+
+# Private credentials
+.env
+.env.*
+!.env.example
+secrets.h
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
